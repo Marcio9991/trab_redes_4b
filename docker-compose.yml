@@ -1,3 +1,5 @@
-# Docker Compose File
-# Colocar o backend e o frontend nesse arquivo.
-
+services:
+  calculadora-ipv4:
+    build: ./src/backend
+    stdin_open: true
+    tty: true
