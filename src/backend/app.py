@@ -24,8 +24,8 @@ class CalculadoraIPv4:
         return octetos
 
     def _obter_prefixo(self, mascara):
-        if mascara.startswith("/"):
-            valor = mascara[1:]
+        if mascara.startswith("/") or mascara.isdigit():
+            valor = mascara[1:] if mascara.startswith("/") else mascara
             if valor == "" or not valor.isdigit():
                 raise ValueError("O prefixo deve ser um número entre /0 e /32.")
             prefixo = int(valor)
