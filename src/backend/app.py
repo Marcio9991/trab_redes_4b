@@ -1,4 +1,6 @@
+# Calculadora de informações de redes IPv4.
 class CalculadoraIPv4:
+    # Inicializa e prepara o endereço e a máscara.
     def __init__(self, endereco, mascara):
         self.endereco = endereco.strip()
         self.mascara_informada = mascara.strip()
@@ -8,6 +10,7 @@ class CalculadoraIPv4:
         self.mascara_inteiro = self._criar_mascara(self.prefixo)
         self.octetos_mascara = self._inteiro_para_octetos(self.mascara_inteiro)
 
+    # Valida um endereço IPv4 e retorna seus octetos.
     def _validar_ipv4(self, endereco):
         partes = endereco.split(".")
         if len(partes) != 4:
@@ -23,6 +26,7 @@ class CalculadoraIPv4:
             octetos.append(valor)
         return octetos
 
+    # Obtém o prefixo a partir da máscara informada.
     def _obter_prefixo(self, mascara):
         if mascara.startswith("/") or mascara.isdigit():
             valor = mascara[1:] if mascara.startswith("/") else mascara
@@ -40,17 +44,20 @@ class CalculadoraIPv4:
             raise ValueError("A máscara possui bits 1 não contíguos.")
         return bits.count("1")
 
+    # Cria a máscara de rede usando o prefixo.
     def _criar_mascara(self, prefixo):
         if prefixo == 0:
             return 0
         return (0xFFFFFFFF << (32 - prefixo)) & 0xFFFFFFFF
 
+    # Converte os octetos em um número inteiro de 32 bits.
     def _octetos_para_inteiro(self, octetos):
         valor = 0
         for octeto in octetos:
             valor = (valor << 8) | octeto
         return valor
 
+    # Converte um inteiro de 32 bits em quatro octetos.
     def _inteiro_para_octetos(self, valor):
         return [
             (valor >> 24) & 255,
@@ -59,13 +66,16 @@ class CalculadoraIPv4:
             valor & 255,
         ]
 
+    # Formata um número no padrão decimal de IPv4.
     def _formatar_ip(self, valor):
         return ".".join(str(octeto) for octeto in self._inteiro_para_octetos(valor))
 
+    # Formata um número no padrão binário de IPv4.
     def _formatar_binario(self, valor):
         octetos = self._inteiro_para_octetos(valor)
         return ".".join(format(octeto, "08b") for octeto in octetos)
 
+    # Calcula a rede, o broadcast, os hosts e a faixa de endereços.
     def calcular(self):
         rede = self.ip_inteiro & self.mascara_inteiro
         quantidade_enderecos = 1 << (32 - self.prefixo)
@@ -100,6 +110,7 @@ class CalculadoraIPv4:
             "faixa": faixa,
         }
 
+    # Exibe os resultados calculados no terminal.
     def exibir_resultado(self):
         resultado = self.calcular()
         print(f"\nEndereço IP (binário)      : {resultado['ip_binario']}")
@@ -112,6 +123,7 @@ class CalculadoraIPv4:
         print(f"Faixa de hosts             : {resultado['faixa']}\n")
 
 
+# Controla a entrada e a execução da aplicação.
 def main():
     print("Calculadora de sub-redes IPv4")
     print("Digite 'sair' no endereço para encerrar.\n")
@@ -130,5 +142,6 @@ def main():
             print(f"Erro: {erro}\n")
 
 
+# Inicia o programa quando o arquivo é executado diretamente.
 if __name__ == "__main__":
     main()
