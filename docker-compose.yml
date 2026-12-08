@@ -1,5 +1,10 @@
 services:
-  calculadora-ipv4:
+  calculadora:
     build: ./src/backend
     stdin_open: true
     tty: true
+    networks:
+      - aplicacao_net
+
+networks:
+  aplicacao_net:
